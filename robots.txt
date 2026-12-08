@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://syuzi0717-pixel.github.io/bar-zen-kobe/sitemap.xml

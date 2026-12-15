@@ -51,7 +51,10 @@ jobs:
           else
             BR="column-$(date +%Y%m%d-%H%M)"
             git checkout -b "$BR" && git add -A && git commit -m "コラム下書き: $TITLE" && git push origin "$BR"
-            URL=$(gh pr create --base gh-pages --head "$BR" --title "コラム下書き: $TITLE" --body "内容を確認して、よければ「Merge」で公開されます。")
+            SLUG=$(python -c "import json;print(json.load(open('../article.json'))['slug'])")
+            EDIT="https://github.com/${{ github.repository }}/edit/$BR/column/src/$SLUG.md"
+            BODY=$(printf '### 直したいとき\n%s\nを開いて文章を書き直し、「Commit changes」を押してください。1〜2分でページも自動で作り直されます。\n\n### 公開するとき\nこの画面の下の「Merge pull request」→「Confirm merge」を押すと公開されます。\n\n### やめるとき\n「Close pull request」を押せば公開されません。' "$EDIT")
+            URL=$(gh pr create --base gh-pages --head "$BR" --title "コラム下書き: $TITLE" --body "$BODY")
             MSG="コラムの下書きができました。確認して公開してください：$URL"
           fi
           echo "$MSG"

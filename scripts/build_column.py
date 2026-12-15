@@ -22,7 +22,7 @@ p{font-size:15.5px;color:#CFC6B2;margin:0 0 1.4em}
 .back{margin-top:40px;font-size:14px}
 footer{text-align:center;padding:30px 0 40px;font-size:11px;color:#6F685D;border-top:1px solid #2D2920}'''
 FONTS='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">'
-SHOP='''<div class="shop"><b>BAR禅（バー禅）</b><br>兵庫県神戸市中央区北長狭通1-20-9 館ビル1階（ビルの西側、青い木の引き戸）<br>各線三宮駅から徒歩5分／平日 18:00〜翌3:00・日祝 18:00〜終電頃／不定休<br>10席（ローカウンター）／チャージ500円／ご予約はお電話で <a href="tel:078-392-2199">078-392-2199</a></div>'''
+SHOP='''<div class="shop"><b>BAR禅（バー禅）</b><br>兵庫県神戸市中央区北長狭通1-20-9 館ビル1階（ビルの西側、青い木の引き戸）<br>各線三宮駅から徒歩5分／月〜土 18:00〜翌3:00・日祝 18:00〜終電頃／不定休<br>10席（ローカウンター）／チャージ500円／ご予約はお電話で <a href="tel:078-392-2199">078-392-2199</a></div>'''
 HEAD='''<header class="head"><a class="logo" href="../">BAR 禅</a><nav><a href="../">TOP</a><a href="./">COLUMN</a><a href="../#bz-reserve">RESERVE</a></nav></header>'''
 FOOT='<footer>© BAR ZEN All Rights Reserved.</footer>'
 def md(body):

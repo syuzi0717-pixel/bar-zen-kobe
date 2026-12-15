@@ -1,0 +1,17 @@
+body{margin:0;background:#0F0E0C;color:#EAE3D2;font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;line-height:2;letter-spacing:.04em;-webkit-font-smoothing:antialiased}
+a{color:#E7CB8A;text-decoration:none}a:hover{color:#F6E6BE}
+.head{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,5vw,64px);border-bottom:1px solid #2D2920}
+.logo{font-family:"Zen Old Mincho",serif;font-size:22px;letter-spacing:.18em;color:#EAE3D2}
+.head nav a{font-size:12px;letter-spacing:.14em;color:#B4AB98;margin-left:18px}
+main{max-width:760px;margin:0 auto;padding:64px 24px 90px}
+.label{font-family:"Zen Old Mincho",serif;font-size:13px;letter-spacing:.3em;color:#C9A35A;margin:0}
+h1{font-family:"Zen Old Mincho",serif;font-weight:500;font-size:clamp(24px,4.4vw,34px);line-height:1.6;color:#E7CB8A;margin:10px 0 6px}
+.date{font-size:12px;color:#8F877A;margin:0 0 40px}
+h2{font-family:"Zen Old Mincho",serif;font-weight:500;font-size:21px;color:#EAE3D2;margin:48px 0 10px;padding-left:14px;border-left:2px solid #C9A35A}
+p{font-size:15.5px;color:#CFC6B2;margin:0 0 1.4em}
+.list a{display:block;padding:22px 0;border-bottom:1px solid #2D2920}
+.list .t{font-family:"Zen Old Mincho",serif;font-size:18px;color:#EAE3D2}.list .d{display:block;font-size:12px;color:#8F877A;margin-top:4px}
+.shop{margin-top:56px;padding:24px 26px;border:1px solid #2D2920;background:#17150F;font-size:14px;color:#B4AB98;line-height:1.9}
+.shop b{color:#E7CB8A;font-weight:500}
+.back{margin-top:40px;font-size:14px}
+footer{text-align:center;padding:30px 0 40px;font-size:11px;color:#6F685D;border-top:1px solid #2D2920}

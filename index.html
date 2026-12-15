@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
 <style>html,body{margin:0;background:#0F0E0C}html{scroll-behavior:smooth}#barzen{width:100%!important;margin-left:0!important}</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BarOrPub", "name": "BAR禅", "alternateName": "バー禅", "telephone": "+81-78-392-2199", "foundingDate": "2000", "address": {"@type": "PostalAddress", "streetAddress": "北長狭通1-20-9 館ビル1階", "addressLocality": "神戸市中央区", "addressRegion": "兵庫県", "addressCountry": "JP"}, "url": "https://syuzi0717-pixel.github.io/bar-zen-kobe/", "image": "https://syuzi0717-pixel.github.io/bar-zen-kobe/images/counter.webp", "hasMap": "https://x.gd/EqRd5"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BarOrPub", "@id": "https://syuzi0717-pixel.github.io/bar-zen-kobe/#bar", "name": "BAR禅", "alternateName": ["バー禅", "BAR 禅", "BAR ZEN", "バーぜん"], "description": "神戸・三宮の路地裏にある10席の小さなバー。2000年創業。五大ウイスキー、オリジナルカクテル、ノンアルコールカクテル。女性おひとりでも気兼ねなく過ごせるローカウンター。", "url": "https://syuzi0717-pixel.github.io/bar-zen-kobe/", "telephone": "+81-78-392-2199", "foundingDate": "2000", "image": ["https://syuzi0717-pixel.github.io/bar-zen-kobe/images/counter.webp", "https://syuzi0717-pixel.github.io/bar-zen-kobe/images/drink.webp", "https://syuzi0717-pixel.github.io/bar-zen-kobe/images/master.webp"], "address": {"@type": "PostalAddress", "postalCode": "650-0012", "streetAddress": "北長狭通1-20-9 館ビル1階", "addressLocality": "神戸市中央区", "addressRegion": "兵庫県", "addressCountry": "JP"}, "areaServed": "神戸・三宮", "acceptsReservations": "True", "currenciesAccepted": "JPY", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "18:00", "closes": "03:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday"], "opens": "18:00", "closes": "00:00"}], "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "10席のローカウンター", "value": true}, {"@type": "LocationFeatureSpecification", "name": "ノンアルコールカクテルあり", "value": true}, {"@type": "LocationFeatureSpecification", "name": "おひとり様歓迎", "value": true}], "hasMap": "https://maps.app.goo.gl/ad3HU2gaQaMn7oXT7", "sameAs": ["https://www.instagram.com/kobe_bar_zen/", "https://tabelog.com/hyogo/A2801/A280101/28041042/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500&family=Yuji+Boku&display=swap" rel="stylesheet">
@@ -118,6 +118,15 @@
  #barzen .bz-plum{width:58%} #barzen .bz-specks{width:50%} #barzen .bz-pine{width:46%;opacity:.7}
  #barzen .bz-nav{gap:0 16px}
 }
+#barzen .bz-faq{background:var(--ink2);border-top:1px solid var(--line)}
+#barzen .bz-faq .bz-wrap{max-width:820px;padding-top:90px;padding-bottom:90px}
+#barzen .bz-faq-i{border-bottom:1px solid var(--line);padding:4px 0}
+#barzen .bz-faq-i summary{cursor:pointer;list-style:none;padding:18px 34px 18px 0;position:relative;font-family:"Zen Old Mincho",serif;font-size:17px;color:var(--text)}
+#barzen .bz-faq-i summary::-webkit-details-marker{display:none}
+#barzen .bz-faq-i summary::after{content:"+";position:absolute;right:4px;top:14px;color:var(--gold);font-size:22px}
+#barzen .bz-faq-i[open] summary::after{content:"−"}
+#barzen .bz-faq-i p{margin:0 0 18px;font-size:15px;color:var(--sub);line-height:1.9}
+#barzen .bz-faq-more{margin:34px 0 0;text-align:center;font-size:14px;letter-spacing:.12em}
 </style>
 </head>
 <body>
@@ -126,7 +135,7 @@
 <header class="bz-head">
 <a class="bz-logo" href="#bz-top">BAR 禅</a>
 <nav class="bz-nav" aria-label="メニュー">
-<a href="#bz-concept">CONCEPT</a><a href="#bz-drink">DRINK</a><a href="#bz-master">MESSAGE</a><a href="#bz-shop">SHOP</a><a href="#bz-reserve">RESERVE</a>
+<a href="#bz-concept">CONCEPT</a><a href="#bz-drink">DRINK</a><a href="#bz-master">MESSAGE</a><a href="#bz-shop">SHOP</a><a href="#bz-faq">FAQ</a><a href="column/">COLUMN</a><a href="#bz-reserve">RESERVE</a>
 </nav>
 </header>
 
@@ -139,7 +148,7 @@
 <span class="bz-seal" aria-hidden="true">禅</span>
 </div>
 <p class="bz-tag">ZEN — Kobe Sannomiya Bar</p>
-<p class="bz-place">神戸・三宮　since 2000</p>
+<p class="bz-place">神戸・三宮のバー　since 2000</p>
 </section>
 
 <section id="bz-concept" class="bz-concept">
@@ -207,10 +216,10 @@
 <div class="bz-row" style="align-items:stretch">
 <dl class="bz-dl">
 <dt>店名</dt><dd>BAR 禅（バー ぜん）</dd>
-<dt>住所</dt><dd><a href="https://x.gd/EqRd5" target="_blank" rel="noopener"><span class="bz-w">兵庫県神戸市中央区</span><span class="bz-w">北長狭通1-20-9</span> <span class="bz-w">館ビル1階</span></a></dd>
+<dt>住所</dt><dd><a href="https://maps.app.goo.gl/ad3HU2gaQaMn7oXT7" target="_blank" rel="noopener"><span class="bz-w">兵庫県神戸市中央区</span><span class="bz-w">北長狭通1-20-9</span> <span class="bz-w">館ビル1階</span></a></dd>
 <dt>入口</dt><dd><span class="bz-w">ビルの西側、</span><span class="bz-w">青い木の引き戸が目印です</span></dd>
 <dt>アクセス</dt><dd><span class="bz-w">各線</span> <span class="bz-w">三宮駅から徒歩5分</span></dd>
-<dt>営業時間</dt><dd><span class="bz-s"><span class="bz-w">平日</span>　<span class="bz-w">18:00〜翌3:00</span></span><span class="bz-s"><span class="bz-w">日・祝</span>　<span class="bz-w">18:00〜終電頃まで</span></span></dd>
+<dt>営業時間</dt><dd><span class="bz-s"><span class="bz-w">月〜土</span>　<span class="bz-w">18:00〜翌3:00</span></span><span class="bz-s"><span class="bz-w">日・祝</span>　<span class="bz-w">18:00〜終電頃まで</span></span></dd>
 <dt>定休日</dt><dd>不定休</dd>
 <dt>席数</dt><dd>10席（ローカウンター）</dd>
 <dt>チャージ</dt><dd>500円</dd>
@@ -220,10 +229,19 @@
 <div class="bz-map">
 <div class="bz-map-fb" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="bz-min" style="font-size:20px;letter-spacing:.15em;color:#EAE3D2">BAR 禅</span><span>神戸市中央区北長狭通1-20-9 館ビル1階</span></div>
 <iframe src="https://maps.google.com/maps?q=%E5%85%B5%E5%BA%AB%E7%9C%8C%E7%A5%9E%E6%88%B8%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8C%97%E9%95%B7%E7%8B%AD%E9%80%9A1%E4%B8%81%E7%9B%AE20-9&amp;hl=ja&amp;z=17&amp;output=embed" title="BAR禅の地図" loading="lazy" tabindex="-1" aria-hidden="true" referrerpolicy="no-referrer-when-downgrade"></iframe>
-<a href="https://x.gd/EqRd5" target="_blank" rel="noopener" aria-label="BAR禅の場所をGoogleマップで開く"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>タップでGoogleマップを開く</span></a>
+<a href="https://maps.app.goo.gl/ad3HU2gaQaMn7oXT7" target="_blank" rel="noopener" aria-label="BAR禅の場所をGoogleマップで開く"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>タップでGoogleマップを開く</span></a>
 </div>
 </div>
 </div>
+</section>
+
+<section id="bz-faq" class="bz-faq">
+<div class="bz-wrap">
+<div class="bz-center" style="margin-bottom:36px"><p class="bz-label">FAQ</p><h2 class="bz-h2">よくあるご質問</h2></div>
+<details class="bz-faq-i"><summary>ひとりでも入れますか？</summary><p>はい、おひとりのお客様も多くいらっしゃいます。10席のローカウンターなので、女性おひとりでも気兼ねなくお過ごしいただけます。</p></details><details class="bz-faq-i"><summary>予約は必要ですか？</summary><p>ご予約なしでもお入りいただけます。10席の小さなお店のため、確実にお席をご用意したい場合はお電話（078-392-2199）でご予約ください。ご予約はお電話のみで承っています。</p></details><details class="bz-faq-i"><summary>何時まで営業していますか？</summary><p>月曜から土曜は18:00から翌3:00まで、日曜・祝日は18:00から終電頃までの営業です。定休日は不定休です。</p></details><details class="bz-faq-i"><summary>チャージはありますか？</summary><p>チャージは500円です。表示の料金とは別に消費税を頂戴します。</p></details><details class="bz-faq-i"><summary>お酒が飲めなくても大丈夫ですか？</summary><p>ノンアルコールカクテルを多くご用意しています。お酒が苦手な方も、同じ空間でゆっくりお楽しみください。</p></details><details class="bz-faq-i"><summary>お店の入口がわかりません。</summary><p>館ビル1階、ビルの西側にある青い木の引き戸が入口です。各線三宮駅から徒歩5分です。</p></details>
+<p class="bz-faq-more"><a href="column/">店主のコラムを読む →</a></p>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ひとりでも入れますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、おひとりのお客様も多くいらっしゃいます。10席のローカウンターなので、女性おひとりでも気兼ねなくお過ごしいただけます。"}}, {"@type": "Question", "name": "予約は必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ご予約なしでもお入りいただけます。10席の小さなお店のため、確実にお席をご用意したい場合はお電話（078-392-2199）でご予約ください。ご予約はお電話のみで承っています。"}}, {"@type": "Question", "name": "何時まで営業していますか？", "acceptedAnswer": {"@type": "Answer", "text": "月曜から土曜は18:00から翌3:00まで、日曜・祝日は18:00から終電頃までの営業です。定休日は不定休です。"}}, {"@type": "Question", "name": "チャージはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "チャージは500円です。表示の料金とは別に消費税を頂戴します。"}}, {"@type": "Question", "name": "お酒が飲めなくても大丈夫ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ノンアルコールカクテルを多くご用意しています。お酒が苦手な方も、同じ空間でゆっくりお楽しみください。"}}, {"@type": "Question", "name": "お店の入口がわかりません。", "acceptedAnswer": {"@type": "Answer", "text": "館ビル1階、ビルの西側にある青い木の引き戸が入口です。各線三宮駅から徒歩5分です。"}}]}</script>
 </section>
 
 <section id="bz-reserve" class="bz-reserve">
@@ -242,6 +260,7 @@
 <footer class="bz-foot">
 <p class="bz-min" style="font-size:20px;letter-spacing:.2em">BAR 禅</p>
 <p style="margin-top:8px;font-size:12px;color:#9A917F;line-height:1.9"><span class="bz-w">兵庫県神戸市中央区北長狭通1-20-9 館ビル1階</span><br><a href="tel:078-392-2199">TEL 078-392-2199</a></p>
+<p style="margin-top:14px;font-size:12px;letter-spacing:.12em"><a href="https://www.instagram.com/kobe_bar_zen/" target="_blank" rel="noopener">Instagram</a>　<a href="https://tabelog.com/hyogo/A2801/A280101/28041042/" target="_blank" rel="noopener">食べログ</a></p>
 <p style="margin-top:14px;font-size:11px;color:#6F685D">© BAR ZEN All Rights Reserved.</p>
 </footer>
 

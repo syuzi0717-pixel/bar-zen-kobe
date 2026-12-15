@@ -115,6 +115,20 @@
 #barzen .bz-dl a{color:var(--gold-hi);text-decoration:underline;text-underline-offset:3px}
 #barzen .bz-tel{font-family:"Zen Old Mincho",serif;font-size:clamp(26px,4vw,34px);letter-spacing:.08em}
 #barzen .bz-btn.fill .bz-tel-l{font-size:13px;margin-right:12px;letter-spacing:.2em}
+#barzen .bz-slides img{position:absolute;inset:0;opacity:0;animation:bzFade 18s ease-in-out infinite both;will-change:opacity,transform}
+#barzen .bz-slides img:nth-child(2){animation-delay:6s}
+#barzen .bz-slides img:nth-child(3){animation-delay:12s}
+#barzen .bz-slides img:nth-child(4){animation-delay:18s}
+#barzen .bz-slides img:nth-child(5){animation-delay:24s}
+#barzen .bz-slides img:nth-child(6){animation-delay:30s}
+#barzen .bz-slides.n4 img{animation-duration:24s;animation-name:bzFade4}
+#barzen .bz-slides.n5 img{animation-duration:30s;animation-name:bzFade5}
+#barzen .bz-slides.n6 img{animation-duration:36s;animation-name:bzFade6}
+@keyframes bzFade{0%{opacity:0;transform:scale(1)}8%{opacity:1}33.3%{opacity:1}41.6%{opacity:0;transform:scale(1.08)}100%{opacity:0;transform:scale(1.08)}}
+@keyframes bzFade4{0%{opacity:0;transform:scale(1)}6%{opacity:1}25%{opacity:1}31.25%{opacity:0;transform:scale(1.08)}100%{opacity:0;transform:scale(1.08)}}
+@keyframes bzFade5{0%{opacity:0;transform:scale(1)}5%{opacity:1}20%{opacity:1}25%{opacity:0;transform:scale(1.08)}100%{opacity:0;transform:scale(1.08)}}
+@keyframes bzFade6{0%{opacity:0;transform:scale(1)}4%{opacity:1}16.7%{opacity:1}20.8%{opacity:0;transform:scale(1.08)}100%{opacity:0;transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){#barzen .bz-slides img{animation:none}#barzen .bz-slides img:first-child{opacity:1}}
 @media (max-width:720px){#barzen .bz-photo.p45{max-height:520px}}
 @media (max-width:720px){
  #barzen .bz-yag{display:none}
@@ -178,7 +192,7 @@
 <p class="bz-lines"><span class="bz-s"><span class="bz-w">世界の</span><span class="bz-w">五大ウイスキーをはじめ、</span><span class="bz-w">オリジナルを含む</span><span class="bz-w">各種カクテルや</span><span class="bz-w">グラスワイン、</span><span class="bz-w">焼酎まで</span><span class="bz-w">幅広くご用意。</span></span>
 <span class="bz-s"><span class="bz-w">ノンアルコールカクテルも</span><span class="bz-w">充実しているため、</span><span class="bz-w">お酒が苦手な方も</span><span class="bz-w">同じ空間で</span><span class="bz-w">心地よく</span><span class="bz-w">お楽しみいただけます。</span></span>
 <span class="bz-s"><span class="bz-w">豊富なラインナップの</span><span class="bz-w">なかから、</span><span class="bz-w">その日の気分や</span><span class="bz-w">お好みに合わせた</span><span class="bz-w">最高の一杯を</span><span class="bz-w">お選びいたします。</span></span></p></div>
-<figure class="bz-photo p45"><img src="images/drink.webp" alt="BAR禅のバックバーに並ぶスコッチウイスキー" loading="lazy"></figure>
+<figure class="bz-photo p45 bz-slides n3" aria-label="BAR禅のお酒の写真"><img src="images/drink.webp" alt="BAR禅のバックバーに並ぶスコッチウイスキー" loading="lazy" style="object-position:center"><img src="images/drink-dunhill.webp" alt="ダンヒル オールドマスター" loading="lazy" style="object-position:center 62%"><img src="images/drink-glenscotia.webp" alt="グレンスコシア 10年" loading="lazy" style="object-position:center 55%"></figure>
 </div>
 <div class="bz-row rev">
 <figure class="bz-photo p43"><img src="images/counter.webp" alt="BAR禅のカウンター" loading="lazy"></figure>

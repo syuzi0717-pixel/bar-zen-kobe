@@ -32,7 +32,7 @@ prompt=f"""あなたは神戸・三宮のバー「BAR禅」の店主として、
 # 出力（JSONだけを出力。前後に説明を書かない）
 {{"slug":"英小文字とハイフンだけの短いURL名","title":"32字以内の記事タイトル（検索する人が知りたいことが分かる題）","description":"110字以内の要約","body":"本文"}}"""
 req=urllib.request.Request('https://api.anthropic.com/v1/messages',data=json.dumps({
- "model":os.environ.get('MODEL') or 'claude-haiku-4-5-20251001',"max_tokens":3000,
+ "model":os.environ.get('MODEL') or 'claude-haiku-5-5',"max_tokens":3000,
  "messages":[{"role":"user","content":prompt}]}).encode(),
  headers={'x-api-key':os.environ['ANTHROPIC_API_KEY'],'anthropic-version':'2023-06-01','content-type':'application/json'})
 res=json.loads(urllib.request.urlopen(req,timeout=120).read())

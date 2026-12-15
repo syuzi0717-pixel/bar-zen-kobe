@@ -1,0 +1,61 @@
+name: 店主のコラムを書く
+on:
+  workflow_dispatch:
+    inputs:
+      memo:
+        description: '今日のネタ（例：今週の花はスイセン。寒い夜はホットカクテルが人気）'
+        required: false
+        default: ''
+      theme:
+        description: 'テーマ'
+        type: choice
+        default: 'おまかせ'
+        options: ['おまかせ','ひとり飲み','ウイスキー','カクテル','ノンアルコール','季節の花','三宮の夜・二軒目','初めての方へ']
+      publish_now:
+        description: 'すぐに公開する（オフ＝確認してから公開）'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: tools }
+      - uses: actions/checkout@v4
+        with: { ref: gh-pages, path: site }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: 記事を書く
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MEMO: ${{ inputs.memo }}
+          THEME: ${{ inputs.theme }}
+        run: python tools/scripts/write_column.py
+      - name: ページを作る
+        run: python tools/scripts/build_column.py site article.json
+      - name: 保存する
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISH: ${{ inputs.publish_now }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          cd site
+          git config user.name "bar-zen-bot"; git config user.email "bar-zen-bot@users.noreply.github.com"
+          TITLE=$(python -c "import json;print(json.load(open('../article.json'))['title'])")
+          if [ "$PUBLISH" = "true" ]; then
+            git add -A && git commit -m "コラム公開: $TITLE" && git push origin gh-pages
+            MSG="コラムを公開しました：$TITLE"
+          else
+            BR="column-$(date +%Y%m%d-%H%M)"
+            git checkout -b "$BR" && git add -A && git commit -m "コラム下書き: $TITLE" && git push origin "$BR"
+            SLUG=$(python -c "import json;print(json.load(open('../article.json'))['slug'])")
+            EDIT="https://github.com/${{ github.repository }}/edit/$BR/column/src/$SLUG.md"
+            BODY=$(printf '### 直したいとき\n%s\nを開いて文章を書き直し、「Commit changes」を押してください。1〜2分でページも自動で作り直されます。\n\n### 公開するとき\nこの画面の下の「Merge pull request」→「Confirm merge」を押すと公開されます。\n\n### やめるとき\n「Close pull request」を押せば公開されません。' "$EDIT")
+            URL=$(gh pr create --base gh-pages --head "$BR" --title "コラム下書き: $TITLE" --body "$BODY")
+            MSG="コラムの下書きができました。確認して公開してください：$URL"
+          fi
+          echo "$MSG"
+          if [ -n "$NTFY_TOPIC" ]; then curl -s -d "$MSG" "https://ntfy.sh/$NTFY_TOPIC" >/dev/null; fi

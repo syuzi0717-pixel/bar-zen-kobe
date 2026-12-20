@@ -156,6 +156,10 @@
  #barzen .bz-nav{gap:0 18px;font-size:11.5px;padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
  #barzen .bz-nav a{padding:13px 0}
 }
+#barzen .bz-js-slides>img,#barzen .bz-js-slides>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1);transition:opacity 1s ease,transform 4s linear}
+#barzen .bz-js-slides>.is-on{opacity:1;transform:scale(1.05)}
+#barzen .bz-js-slides>video.is-on{transform:none}
+@media (prefers-reduced-motion:reduce){#barzen .bz-js-slides>*{transition:none;transform:none}}
 </style>
 </head>
 <body>
@@ -203,7 +207,7 @@
 <p class="bz-lines"><span class="bz-s"><span class="bz-w">世界の</span><span class="bz-w">五大ウイスキーをはじめ、</span><span class="bz-w">オリジナルを含む</span><span class="bz-w">各種カクテルや</span><span class="bz-w">グラスワイン、</span><span class="bz-w">焼酎まで</span><span class="bz-w">幅広くご用意。</span></span>
 <span class="bz-s"><span class="bz-w">ノンアルコールカクテルも</span><span class="bz-w">充実しているため、</span><span class="bz-w">お酒が苦手な方も</span><span class="bz-w">同じ空間で</span><span class="bz-w">心地よく</span><span class="bz-w">お楽しみいただけます。</span></span>
 <span class="bz-s"><span class="bz-w">豊富なラインナップの</span><span class="bz-w">なかから、</span><span class="bz-w">その日の気分や</span><span class="bz-w">お好みに合わせた</span><span class="bz-w">最高の一杯を</span><span class="bz-w">お選びいたします。</span></span></p></div>
-<figure class="bz-photo p45 bz-slides n3" aria-label="BAR禅のお酒の写真"><img src="images/drink.webp" alt="BAR禅のバックバーに並ぶスコッチウイスキー" loading="lazy" style="object-position:center"><img src="images/drink-dunhill.webp" alt="ダンヒル オールドマスター" loading="lazy" style="object-position:center 62%"><img src="images/drink-glenscotia.webp" alt="グレンスコシア 10年" loading="lazy" style="object-position:center 55%"></figure>
+<figure class="bz-photo p45 bz-js-slides" data-interval="3000" aria-label="BAR禅のお酒の写真と動画"><img src="images/drink.webp" alt="BAR禅のバックバーに並ぶスコッチウイスキー" style="object-position:center"><img src="images/drink-swing.webp" alt="ジョニーウォーカー スウィング" loading="lazy" style="object-position:center 55%"><video src="video/drink-smoke.mp4" poster="images/drink-smoke-poster.webp" muted playsinline preload="metadata" aria-label="グラスに香りの煙をまとわせるスモークの準備" style="object-position:center 55%"></video></figure>
 </div>
 <div class="bz-row rev">
 <figure class="bz-photo p43 bz-slides n5" aria-label="BAR禅の店内の写真"><img src="images/space-1-entrance.webp" alt="ビル西側にあるBAR禅の入口。青い木の引き戸と「禅」の看板" loading="lazy" style="object-position:center"><img src="images/space-2-bar.webp" alt="赤い和紙の戸棚とグラスが並ぶバックバー" loading="lazy" style="object-position:center"><img src="images/space-3-counter.webp" alt="奥へと続くローカウンター" loading="lazy" style="object-position:center 55%"><img src="images/space-4-flowers.webp" alt="週に一度生け替える季節のお花" loading="lazy" style="object-position:center 38%"><img src="images/counter.webp" alt="BAR禅のカウンター" loading="lazy" style="object-position:center"></figure>
@@ -287,5 +291,31 @@
 </footer>
 
 </div>
+<script>
+(function(){
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.bz-js-slides').forEach(function(box){
+    var items=[].slice.call(box.children), i=0, timer=null, step=+box.dataset.interval||3000;
+    if(!items.length) return;
+    function show(n){
+      clearTimeout(timer);
+      items.forEach(function(el,k){
+        el.classList.toggle('is-on',k===n);
+        if(el.tagName==='VIDEO'&&k!==n){try{el.pause()}catch(e){}}
+      });
+      if(reduce) return;
+      var el=items[n];
+      if(el.tagName==='VIDEO'){
+        var done=false; function next(){ if(done) return; done=true; show((n+1)%items.length); }
+        try{ el.currentTime=0; var pr=el.play(); if(pr&&pr.catch) pr.catch(function(){ timer=setTimeout(next,step); }); }catch(e){ timer=setTimeout(next,step); }
+        el.onended=next; timer=setTimeout(next,12000);
+      } else {
+        timer=setTimeout(function(){ show((n+1)%items.length); },step);
+      }
+    }
+    show(0);
+  });
+})();
+</script>
 </body>
 </html>
